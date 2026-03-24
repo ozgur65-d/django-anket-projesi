@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Sonuçlar | {{ question.question_text }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-7">
+                <div class="card shadow-lg border-0">
+                    <div class="card-header bg-primary text-white p-4 text-center">
+                        <h2 class="h4 mb-0">Anket Sonuçları</h2>
+                    </div>
+                    <div class="card-body p-4">
+                        <h3 class="h5 text-muted mb-4">{{ question.question_text }}</h3>
+                        
+                        <ul class="list-group mb-4">
+                            {% for choice in question.choice_set.all %}
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    {{ choice.choice_text }}
+                                    <span class="badge bg-success rounded-pill">{{ choice.votes }} Oy</span>
+                                </li>
+                            {% endfor %}
+                        </ul>
+
+                        <div class="text-center">
+                            <a href="{% url 'polls:detail' question.id %}" class="btn btn-primary">Tekrar Oy Ver</a>
+                            <a href="{% url 'polls:index' %}" class="btn btn-outline-secondary">Listeye Dön</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
